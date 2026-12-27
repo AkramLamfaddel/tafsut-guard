@@ -1,0 +1,53 @@
+# =========================
+# SECRETS
+# =========================
+.env
+.env.*
+!.env.example
+**/passwd
+**/*.pem
+**/*.key
+**/secrets/
+
+# =========================
+# PYTHON
+# =========================
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+env/
+
+# =========================
+# BASES DE DONNEES
+# =========================
+*.db
+*.sqlite
+*.sqlite3
+
+# =========================
+# DONNEES ET BUFFERS FOG
+# =========================
+tafsut-fog/data/*.json
+
+# =========================
+# MOSQUITTO
+# =========================
+**/mosquitto/data/
+**/mosquitto/log/
+
+# =========================
+# LOGS
+# =========================
+*.log
+logs/
+
+# =========================
+# IDE ET SYSTEME
+# =========================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
