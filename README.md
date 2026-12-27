@@ -130,6 +130,68 @@ tafsut-guard/
 
 **Remarque :** les dossiers `data/`, les bases de données locales, les fichiers de mots de passe et les environnements virtuels ne doivent pas être publiés avec les sources du projet.
 
+## GITHUB. Gestion du projet avec Git et GitHub
+
+Le code source de **Tafsut Guard** est hébergé sur GitHub afin de faciliter la gestion des versions, le partage du projet et la collaboration entre les membres de l'équipe.
+
+### Dépôt GitHub
+
+- **Plateforme :** GitHub
+- **Nom du dépôt :** `tafsut-guard`
+- **Branche principale :** `main`
+- **Lien du dépôt :** https://github.com/AkramLamfaddel/tafsut-guard
+
+### Cloner le projet
+
+Pour récupérer le projet sur une autre machine, exécuter :
+
+```powershell
+git clone https://github.com/AkramLamfaddel/tafsut-guard.git
+```
+
+Accéder au dossier :
+
+```powershell
+cd tafsut-guard
+```
+
+### Télécharger les dernières modifications
+
+Pour récupérer les dernières modifications publiées sur GitHub :
+
+```powershell
+git pull origin main
+```
+
+### Publier des modifications
+
+Après avoir modifié les fichiers du projet, utiliser les commandes suivantes :
+
+```powershell
+git add .
+git commit -m "Description des modifications"
+git push origin main
+```
+
+### Organisation du dépôt
+
+Le dépôt contient les principaux composants du système :
+
+- `tafsut-fog/` : traitement Fog et inférence du modèle de Machine Learning.
+- `tafsut-guard-cloud/` : API FastAPI et communication MQTT Cloud.
+- `tafut_guard_mosquitto/` : configuration du broker Mosquitto et bridge EMQX.
+- `tafsut-nodered/` : flow du dashboard de supervision.
+- `README.md` : documentation générale du projet.
+
+### Bonnes pratiques
+
+- Ne jamais publier les mots de passe, tokens ou fichiers `.env`.
+- Ne pas ajouter les environnements virtuels `.venv/`.
+- Décrire clairement chaque modification dans les messages de commit.
+- Vérifier les fichiers avant chaque `git push`.
+- Maintenir le README à jour avec les évolutions du projet.
+
+
 ## 5. Prérequis
 
 Avant de commencer, installer les outils suivants :
