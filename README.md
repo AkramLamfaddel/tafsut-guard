@@ -6,7 +6,12 @@
 
 **Tafsut Guard** est un système intelligent de surveillance forestière basé sur une architecture distribuée **Edge–Fog–Cloud (AIoT)**.
 
-Le système collecte les données environnementales à partir de capteurs connectés à un ESP32, les transmet via MQTT, les traite au niveau Fog à l'aide d'un modèle de Machine Learning, puis les envoie vers une API Cloud pour leur stockage et leur visualisation.
+Le système collecte les données environnementales à partir de capteurs connectés à un ESP32. L'intelligence artificielle est intégrée à deux niveaux :
+
+- **Edge :** première classification locale à l'aide d'un modèle de Machine Learning basé sur un Arbre de décision.
+- **Fog :** traitement complémentaire et inférence avec un modèle d'Arbre de décision exécuté dans un service Python.
+
+Les résultats sont ensuite transmis via MQTT vers le Cloud, où une API FastAPI assure leur validation et leur stockage dans une base SQLite. Un dashboard Node-RED permet de superviser les données.
 
 ### Objectifs
 
@@ -23,43 +28,49 @@ Le système collecte les données environnementales à partir de capteurs connec
 
 ```text
                  EDGE LAYER
-          ESP32 (Wokwi Simulation)
+              ESP32 (Wokwi)
        Temperature | Humidity | MQ-2 | Flame
-                       |
-                       | MQTT
-                       v
-              EMQX PUBLIC BROKER
-                       |
-                       | MQTT Bridge
-                       v
-                 MOSQUITTO
+                      |
+              Data Acquisition
+                      |
+          Decision Tree - Edge AI
+          Local Classification
+          Initial Alert Detection
+                      |
+                     MQTT
+                      |
+             EMQX PUBLIC BROKER
+                      |
+                 MQTT Bridge
+                      |
+                  MOSQUITTO
                 (Docker Broker)
-                       |
-                       v
+                      |
                   FOG LAYER
                 Python Service
-          - MQTT Subscription
-          - JSON Validation
-          - Machine Learning Inference
-          - Data Processing
-          - Buffer Management
-                       |
-                       | MQTT
-                       v
-              fog/resultats
-                       |
-              +--------+--------+
-              |                 |
-              v                 v
-          CLOUD LAYER       MONITORING
-          MQTT Client       Node-RED
+                      |
+               JSON Validation
+                      |
+           Decision Tree - Fog AI
+              ML Inference
+                      |
+              Data Processing
+              Buffer Management
+                      |
+                     MQTT
+                      |
+              FOG RESULTS TOPIC
+                      |
+              +-------+-------+
+              |               |
+         CLOUD LAYER      MONITORING
+         MQTT Client       Node-RED
               |             Dashboard
               v
             FastAPI
            REST API
               |
-              v
-         SQLite Database
+          SQLite Database
 ```
 
 ## 3. Technologies utilisées
